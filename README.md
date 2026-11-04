@@ -23,7 +23,7 @@ Projekts veidots kā mūsdienīga pilna cikla (full-stack) hibrīdlietotne:
                                ▼              ▼
                     ┌────────────────┐  ┌──────────────────┐
                     │  Vite Dev (:5173)│  │ Laravel (:8000)  │
-                    │  React 18 SPA  │  │ PHP 8.3+ Eloquent│
+                    │  React 18 SPA  │  │ PHP 8.5+ Eloquent│
                     └────────────────┘  └────────┬─────────┘
                                                  │
                                                  ▼
@@ -39,7 +39,7 @@ Projekts veidots kā mūsdienīga pilna cikla (full-stack) hibrīdlietotne:
   * **Tailwind CSS** ar pielāgotu dizaina sistēmu (*Cinzel* un *Plus Jakarta Sans* fonti, zelta/šampanieša akcenti, elegants tumšais un gaišais režīms).
   * **Lucide Icons** vektorgrafikas ikonas un responsīvas animācijas.
 * **Aizmugursistēma (Backend):**
-  * **Laravel 12/13** (PHP 8.3+) REST API servisi.
+  * **Laravel 12/13** (PHP 8.5+) REST API servisi.
   * **Eloquent ORM** relāciju modeļi sacensībām, rezultātiem un foto arhīvam.
   * Automātiska vēsturisko WordPress augšupielāžu un bilžu apjomu (`web_volumes`) servēšana.
 * **Tīkls un Drošība:**
@@ -153,7 +153,7 @@ SDKZile/
 ## 🚀 Kā Uzstādīt un Palaist Projektu
 
 ### 1. Priekšnosacījumi
-* **PHP** 8.3 vai jaunāka versija
+* **PHP** 8.5 vai jaunāka versija
 * **Composer**
 * **Node.js** 18+ un **npm**
 
