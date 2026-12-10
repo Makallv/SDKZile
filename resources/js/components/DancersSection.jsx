@@ -587,7 +587,7 @@ export default function DancersSection({ competitions = [], onSelectCompetition,
       compsCount: 112,
       firstPlaces: 10,
       podiums: 42,
-      summary: "Kluba meistarības flagmanis — aizvadījuši 112 sacensības, sasnieguši Jauniešu A klasi un godam pārstāvējuši klubu Latvijas Čempionātos un starptautiskajās arēnās.",
+      summary: "Viens no vadošajiem kluba pāriem — aizvadījuši 112 sacensības, sasnieguši Jauniešu A klasi un godam pārstāvējuši klubu Latvijas Čempionātos un starptautiskajās arēnās.",
       highlights: [
         "112 aizvadītas oficiālās sacensības",
         "A klases meistarība Standartdejās un Latīņamerikā",

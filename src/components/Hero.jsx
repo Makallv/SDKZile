@@ -7,7 +7,7 @@ const DIENAS_FOTO_SLIDES = [
     url: '/images/hero/hero-marks-evelina-latin.jpg?v=2',
     webpUrl: '/images/hero/hero-marks-evelina-latin.webp?v=2',
     title: 'Marks & Evelīna • Jauniešu A Klase',
-    subtitle: 'Latvijas Čempionāts Latīņamerikas dejās — kluba meistarības flagmanis',
+    subtitle: 'Latvijas Čempionāts Latīņamerikas dejās — vadošais kluba pāris',
     position: 'object-[center_20%]'
   },
   {
