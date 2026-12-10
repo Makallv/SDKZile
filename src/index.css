@@ -3,8 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    overflow-x: clip;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+    touch-action: pan-y pinch-zoom;
+  }
+
   body {
-    @apply bg-[#070D18] text-slate-100 font-sans antialiased overflow-x-hidden;
+    @apply bg-[#070D18] text-slate-100 font-sans antialiased;
+    overflow-x: clip;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  #root {
+    overflow-x: clip;
+    max-width: 100%;
   }
   
   h1, h2, h3, .font-serif {

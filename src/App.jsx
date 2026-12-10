@@ -226,7 +226,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070D18] text-slate-100 flex flex-col justify-between selection:bg-brand-gold selection:text-brand-dark">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#070D18] text-slate-100 flex flex-col justify-between selection:bg-brand-gold selection:text-brand-dark">
       
       {/* Toast Notification */}
       {notification && (
@@ -295,6 +295,8 @@ export default function App() {
             <AboutSection />
 
             <DancersSection
+              competitions={competitions}
+              onSelectCompetition={handleSelectCompetition}
               onSearchCouple={(query) => {
                 setCompetitionsSearchQuery(query);
                 setCurrentView('competitions');

@@ -1,15 +1,228 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { 
-  Award, Trophy, Star, Sparkles, Heart, ChevronRight, ZoomIn, X, 
+  Award, Trophy, Star, Sparkles, Heart, ChevronRight, ChevronDown, ZoomIn, X, 
   ChevronLeft, Image as ImageIcon, ExternalLink, Calendar, Users, 
   History, Flame, Medal, Search, ArrowUpRight
 } from 'lucide-react';
+import { cleanText } from '../lib/textUtils';
 
-export default function DancersSection({ onSearchCouple }) {
+function normalizePerson(str) {
+  return (str || '')
+    .toLowerCase()
+    .replace(/^solo:\s*/i, '')
+    .trim();
+}
+
+function getAthleteStarts(competitions, athleteName, isSolo = false) {
+  if (!Array.isArray(competitions) || !athleteName) return [];
+
+  const targetLower = normalizePerson(athleteName);
+  const targetParts = targetLower
+    .split(/\s*(?:&|\bun\b|\/)\s*/i)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const matches = [];
+
+  for (const comp of competitions) {
+    if (!comp) continue;
+    const results = Array.isArray(comp.results) ? comp.results : [];
+
+    for (const res of results) {
+      if (!res) continue;
+      const rawCouple = String(res.couple || res.dancer || '').trim();
+      if (!rawCouple) continue;
+
+      const rowIsSolo = Boolean(res.isSolo || res.is_solo) || /^solo:/i.test(rawCouple);
+
+      if (isSolo) {
+        const hasConnector = /\s(?:&|un|\/)\s/i.test(rawCouple);
+        if (!rowIsSolo && hasConnector) continue;
+        const cleanRow = normalizePerson(rawCouple);
+        const firstWord = cleanRow.split(/\s+/)[0];
+        if (cleanRow === targetLower || firstWord === targetLower) {
+          matches.push({ comp, result: res });
+        }
+      } else {
+        if (rowIsSolo || targetParts.length < 2) continue;
+        const rowParts = rawCouple
+          .toLowerCase()
+          .split(/\s*(?:&|\bun\b|\/)\s*/i)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        if (rowParts.length < 2) continue;
+        const [rBoy, rGirl] = rowParts;
+        const [tBoy, tGirl] = targetParts;
+
+        const boyMatch = rBoy === tBoy || rBoy.split(/\s+/)[0] === tBoy.split(/\s+/)[0];
+        const girlMatch = rGirl === tGirl || rGirl.split(/\s+/)[0] === tGirl.split(/\s+/)[0];
+
+        if (boyMatch && girlMatch) {
+          matches.push({ comp, result: res });
+        }
+      }
+    }
+  }
+
+  matches.sort((a, b) => String(b.comp.date || '').localeCompare(String(a.comp.date || '')));
+  return matches;
+}
+
+function getPlacementBadgeClass(placement) {
+  const p = String(placement || '');
+  if (/(^|\D)1\./.test(p) || /1\.\s*viet/i.test(p) || /1\.\s*pakāp/i.test(p)) {
+    return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+  }
+  if (/(^|\D)2\./.test(p) || /2\.\s*viet/i.test(p)) {
+    return 'bg-slate-300/15 text-slate-200 border-slate-400/40';
+  }
+  if (/(^|\D)3\./.test(p) || /3\.\s*viet/i.test(p)) {
+    return 'bg-orange-500/20 text-orange-300 border-orange-500/40';
+  }
+  return 'bg-slate-800 text-slate-300 border-slate-700';
+}
+
+function InlineAthleteResults({
+  athleteName,
+  isSolo = false,
+  accent = 'emerald',
+  competitions,
+  onSelectCompetition,
+  onSearchCouple,
+  onClose,
+}) {
+  const starts = useMemo(
+    () => getAthleteStarts(competitions, athleteName, isSolo),
+    [competitions, athleteName, isSolo]
+  );
+
+  const uniqueComps = useMemo(
+    () => new Set(starts.map((s) => s.comp.id || s.comp.title + s.comp.date)).size,
+    [starts]
+  );
+
+  const accentText =
+    accent === 'pink' ? 'text-pink-300' : accent === 'gold' ? 'text-brand-gold' : 'text-emerald-300';
+  const accentBorder =
+    accent === 'pink'
+      ? 'border-pink-800/40'
+      : accent === 'gold'
+        ? 'border-brand-gold/30'
+        : 'border-emerald-700/40';
+
+  return (
+    <div className={`mt-4 pt-4 border-t ${accentBorder} animate-in fade-in duration-200`}>
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider">
+          <Trophy className={`w-3.5 h-3.5 ${accentText}`} />
+          <span className={accentText}>
+            {starts.length > 0
+              ? `${starts.length} starti • ${uniqueComps} sacensībās`
+              : 'Rezultāti arhīvā'}
+          </span>
+        </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            title="Aizvērt rezultātus"
+            aria-label="Aizvērt rezultātus"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
+      </div>
+
+      {starts.length === 0 ? (
+        <div className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400 text-center">
+          Detalizēti rezultāti šobrīd nav atrasti.
+        </div>
+      ) : (
+        <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
+          {starts.map(({ comp, result }, idx) => {
+            const ageGroup = cleanText(
+              result.age_group || result.ageGroup || result.group || result.category || ''
+            );
+            const discipline = cleanText(result.discipline || '');
+            const shortDisc =
+              discipline === 'Standartdejas (ST)'
+                ? 'ST'
+                : discipline === 'Latīņamerikas dejas (LA)'
+                  ? 'LA'
+                  : discipline && discipline !== 'Sporta dejas'
+                    ? discipline
+                    : '';
+
+            return (
+              <div
+                key={`${comp.id || idx}-${idx}`}
+                onClick={() => onSelectCompetition && onSelectCompetition(comp)}
+                className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-600 transition-all cursor-pointer group/row"
+                title="Klikšķiniet, lai atvērtu sacensību lapu"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="text-xs font-semibold text-white group-hover/row:text-brand-gold transition-colors leading-snug">
+                    {cleanText(comp.title)}
+                  </div>
+                  <span
+                    className={`shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold border whitespace-nowrap ${getPlacementBadgeClass(result.placement)}`}
+                  >
+                    {cleanText(result.placement || 'Fināls')}
+                  </span>
+                </div>
+
+                <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+                  {comp.date && (
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3 h-3 text-slate-500" />
+                      <span>{comp.date}</span>
+                    </span>
+                  )}
+                  {ageGroup && (
+                    <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/80 font-medium">
+                      {ageGroup}
+                    </span>
+                  )}
+                  {shortDisc && (
+                    <span className="px-1.5 py-0.5 rounded bg-slate-800/70 text-slate-300 border border-slate-700/60">
+                      {shortDisc}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {onSearchCouple && (
+        <button
+          type="button"
+          onClick={() => onSearchCouple(isSolo ? `Solo: ${athleteName}` : athleteName)}
+          className="mt-3 w-full py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-brand-gold hover:bg-slate-800/60 transition-colors flex items-center justify-center gap-1"
+        >
+          <span>Atvērt pilnajā sacensību arhīvā</span>
+          <ArrowUpRight className="w-3 h-3" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default function DancersSection({ competitions = [], onSelectCompetition, onSearchCouple }) {
   const [selectedSection, setSelectedSection] = useState('all'); // 'all' | 'active' | 'history'
   const [activeSubTab, setActiveSubTab] = useState('all'); // 'all' | 'couples' | 'solo'
   const [historySearchQuery, setHistorySearchQuery] = useState('');
   const [activeHistoryIndex, setActiveHistoryIndex] = useState(null);
+  const [expandedCards, setExpandedCards] = useState({});
+  const [selectedOtherActive, setSelectedOtherActive] = useState(null);
+  const [selectedOtherHistory, setSelectedOtherHistory] = useState(null);
+
+  const toggleCard = (key) => {
+    setExpandedCards((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   useEffect(() => {
     if (activeHistoryIndex === null) return;
@@ -583,7 +796,7 @@ export default function DancersSection({ onSearchCouple }) {
   }, [historySearchQuery]);
 
   return (
-    <section id="dejotaji" className="py-24 bg-[#090F1E] relative border-t border-slate-800">
+    <section id="dejotaji" className="py-24 bg-[#090F1E] relative border-t border-slate-800 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* ================= SECTION HEADER ================= */}
@@ -601,7 +814,7 @@ export default function DancersSection({ onSearchCouple }) {
           </p>
 
           {/* Segmented Section Switcher */}
-          <div className="mt-8 inline-flex p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl backdrop-blur-sm">
+          <div className="mt-8 inline-flex flex-wrap justify-center gap-1 max-w-full p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl backdrop-blur-sm">
             <button
               onClick={() => setSelectedSection('all')}
               className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
@@ -671,7 +884,7 @@ export default function DancersSection({ onSearchCouple }) {
               </div>
 
               {/* Sub-tab: All / Only Couples / Only Solo */}
-              <div className="flex items-center gap-2 shrink-0 p-1 rounded-xl bg-slate-900 border border-slate-800">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0 p-1 rounded-xl bg-slate-900 border border-slate-800 max-w-full">
                 <button
                   onClick={() => setActiveSubTab('all')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
@@ -718,11 +931,14 @@ export default function DancersSection({ onSearchCouple }) {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {activeCouples.map((couple, idx) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+                  {activeCouples.map((couple, idx) => {
+                    const cardKey = `active-couple:${couple.name}`;
+                    const isExpanded = Boolean(expandedCards[cardKey]);
+                    return (
                     <div
                       key={idx}
-                      className="bg-[#0F172A] rounded-2xl border border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between shadow-xl transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden"
+                      className="bg-[#0F172A] rounded-2xl border border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between shadow-xl transition-all duration-300 group relative overflow-hidden"
                     >
                       <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-colors"></div>
 
@@ -779,30 +995,70 @@ export default function DancersSection({ onSearchCouple }) {
 
                       <div className="pt-3 border-t border-slate-800">
                         <button
-                          onClick={() => onSearchCouple(couple.name.split(' ')[0])}
-                          className="w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-emerald-950/60 text-xs font-semibold text-slate-200 hover:text-emerald-300 transition-colors flex items-center justify-center gap-1.5 border border-slate-700/60 hover:border-emerald-700/40"
+                          type="button"
+                          onClick={() => toggleCard(cardKey)}
+                          aria-expanded={isExpanded}
+                          className={`w-full py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 border ${
+                            isExpanded
+                              ? 'bg-emerald-950/70 text-emerald-300 border-emerald-600/50'
+                              : 'bg-slate-800/80 hover:bg-emerald-950/60 text-slate-200 hover:text-emerald-300 border-slate-700/60 hover:border-emerald-700/40'
+                          }`}
                         >
-                          <span>Skatīt {couple.name} rezultātus</span>
-                          <ChevronRight className="w-3.5 h-3.5 text-emerald-400" />
+                          <span>{isExpanded ? `Paslēpt ${couple.name} rezultātus` : `Skatīt ${couple.name} rezultātus`}</span>
+                          <ChevronDown className={`w-3.5 h-3.5 text-emerald-400 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
                         </button>
+
+                        {isExpanded && (
+                          <InlineAthleteResults
+                            athleteName={couple.name}
+                            isSolo={false}
+                            accent="emerald"
+                            competitions={competitions}
+                            onSelectCompetition={onSelectCompetition}
+                            onSearchCouple={onSearchCouple}
+                            onClose={() => toggleCard(cardKey)}
+                          />
+                        )}
                       </div>
                     </div>
-                  ))}
+                  );
+                  })}
                 </div>
 
                 {/* Additional Active Couples Compact Strip */}
-                <div className="mt-6 p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center gap-3">
-                  <span className="text-xs font-semibold text-slate-400">Citi aktīvie pāri:</span>
-                  {otherActiveCouples.map((c, i) => (
-                    <button
-                      key={i}
-                      onClick={() => onSearchCouple(c.name.split(' ')[0])}
-                      className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-950/40 text-xs text-slate-300 hover:text-emerald-300 border border-slate-700 hover:border-emerald-700/50 transition-all flex items-center gap-2"
-                    >
-                      <span className="font-semibold">{c.name}</span>
-                      <span className="text-[10px] text-emerald-400 font-bold">({c.compsCount} starti)</span>
-                    </button>
-                  ))}
+                <div className="mt-6 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-xs font-semibold text-slate-400">Citi aktīvie pāri:</span>
+                    {otherActiveCouples.map((c, i) => {
+                      const isSel = selectedOtherActive === c.name;
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => setSelectedOtherActive(isSel ? null : c.name)}
+                          className={`px-3 py-1.5 rounded-xl text-xs border transition-all flex items-center gap-2 ${
+                            isSel
+                              ? 'bg-emerald-950/70 text-emerald-300 border-emerald-500/60 shadow-md'
+                              : 'bg-slate-800 hover:bg-emerald-950/40 text-slate-300 hover:text-emerald-300 border-slate-700 hover:border-emerald-700/50'
+                          }`}
+                        >
+                          <span className="font-semibold">{c.name}</span>
+                          <span className="text-[10px] text-emerald-400 font-bold">({c.compsCount} starti)</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {selectedOtherActive && (
+                    <InlineAthleteResults
+                      athleteName={selectedOtherActive}
+                      isSolo={false}
+                      accent="emerald"
+                      competitions={competitions}
+                      onSelectCompetition={onSelectCompetition}
+                      onSearchCouple={onSearchCouple}
+                      onClose={() => setSelectedOtherActive(null)}
+                    />
+                  )}
                 </div>
               </div>
             )}
@@ -820,11 +1076,14 @@ export default function DancersSection({ onSearchCouple }) {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {activeSoloGirls.map((solo, idx) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+                  {activeSoloGirls.map((solo, idx) => {
+                    const cardKey = `solo:${solo.name}`;
+                    const isExpanded = Boolean(expandedCards[cardKey]);
+                    return (
                     <div
                       key={idx}
-                      className="bg-[#0F172A] rounded-2xl border border-pink-900/30 hover:border-pink-500/50 p-6 flex flex-col justify-between shadow-xl transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden"
+                      className="bg-[#0F172A] rounded-2xl border border-pink-900/30 hover:border-pink-500/50 p-6 flex flex-col justify-between shadow-xl transition-all duration-300 group relative overflow-hidden"
                     >
                       <div className="absolute top-0 right-0 w-24 h-24 bg-pink-500/5 rounded-full blur-2xl group-hover:bg-pink-500/10 transition-colors"></div>
 
@@ -880,15 +1139,34 @@ export default function DancersSection({ onSearchCouple }) {
 
                       <div className="pt-3 border-t border-slate-800">
                         <button
-                          onClick={() => onSearchCouple(solo.name)}
-                          className="w-full py-2.5 rounded-xl bg-pink-950/40 hover:bg-pink-900/60 text-xs font-semibold text-pink-200 hover:text-white transition-colors flex items-center justify-center gap-1.5 border border-pink-800/40"
+                          type="button"
+                          onClick={() => toggleCard(cardKey)}
+                          aria-expanded={isExpanded}
+                          className={`w-full py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 border ${
+                            isExpanded
+                              ? 'bg-pink-900/60 text-white border-pink-500/60'
+                              : 'bg-pink-950/40 hover:bg-pink-900/60 text-pink-200 hover:text-white border-pink-800/40'
+                          }`}
                         >
-                          <span>Skatīt {solo.name} rezultātus</span>
-                          <ChevronRight className="w-3.5 h-3.5 text-pink-400" />
+                          <span>{isExpanded ? `Paslēpt ${solo.name} rezultātus` : `Skatīt ${solo.name} rezultātus`}</span>
+                          <ChevronDown className={`w-3.5 h-3.5 text-pink-400 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
                         </button>
+
+                        {isExpanded && (
+                          <InlineAthleteResults
+                            athleteName={solo.name}
+                            isSolo={true}
+                            accent="pink"
+                            competitions={competitions}
+                            onSelectCompetition={onSelectCompetition}
+                            onSearchCouple={onSearchCouple}
+                            onClose={() => toggleCard(cardKey)}
+                          />
+                        )}
                       </div>
                     </div>
-                  ))}
+                  );
+                  })}
                 </div>
               </div>
             )}
@@ -928,11 +1206,14 @@ export default function DancersSection({ onSearchCouple }) {
             </div>
 
             {/* Featured History Couples Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-              {historyCouples.map((couple, idx) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 items-start">
+              {historyCouples.map((couple, idx) => {
+                const cardKey = `history-couple:${couple.name}`;
+                const isExpanded = Boolean(expandedCards[cardKey]);
+                return (
                 <div
                   key={idx}
-                  className="bg-[#0F172A] rounded-2xl border border-slate-800 hover:border-brand-gold/50 p-6 flex flex-col justify-between shadow-xl transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden"
+                  className="bg-[#0F172A] rounded-2xl border border-slate-800 hover:border-brand-gold/50 p-6 flex flex-col justify-between shadow-xl transition-all duration-300 group relative overflow-hidden"
                 >
                   <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-2xl group-hover:bg-amber-500/10 transition-colors"></div>
 
@@ -988,15 +1269,34 @@ export default function DancersSection({ onSearchCouple }) {
 
                   <div className="pt-3 border-t border-slate-800">
                     <button
-                      onClick={() => onSearchCouple(couple.name.split(' ')[0])}
-                      className="w-full py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200 hover:text-brand-gold transition-colors flex items-center justify-center gap-1.5 border border-slate-700/60"
+                      type="button"
+                      onClick={() => toggleCard(cardKey)}
+                      aria-expanded={isExpanded}
+                      className={`w-full py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 border ${
+                        isExpanded
+                          ? 'bg-amber-950/50 text-brand-gold border-brand-gold/50'
+                          : 'bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-brand-gold border-slate-700/60'
+                      }`}
                     >
-                      <span>Skatīt {couple.name} rezultātus</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-brand-gold" />
+                      <span>{isExpanded ? `Paslēpt ${couple.name} rezultātus` : `Skatīt ${couple.name} rezultātus`}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 text-brand-gold transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
                     </button>
+
+                    {isExpanded && (
+                      <InlineAthleteResults
+                        athleteName={couple.name}
+                        isSolo={false}
+                        accent="gold"
+                        competitions={competitions}
+                        onSelectCompetition={onSelectCompetition}
+                        onSearchCouple={onSearchCouple}
+                        onClose={() => toggleCard(cardKey)}
+                      />
+                    )}
                   </div>
                 </div>
-              ))}
+              );
+              })}
             </div>
 
             {/* History Search & Expandable Archive Strip */}
@@ -1022,11 +1322,17 @@ export default function DancersSection({ onSearchCouple }) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-                {filteredAdditionalHistory.map((c, idx) => (
+                {filteredAdditionalHistory.map((c, idx) => {
+                  const isSel = selectedOtherHistory === c.name;
+                  return (
                   <div
                     key={idx}
-                    onClick={() => onSearchCouple(c.name.split(' ')[0])}
-                    className="p-3 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/70 hover:border-brand-gold/40 cursor-pointer transition-all flex flex-col justify-between group"
+                    onClick={() => setSelectedOtherHistory(isSel ? null : c.name)}
+                    className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between group ${
+                      isSel
+                        ? 'bg-amber-950/40 border-brand-gold/60 shadow-md'
+                        : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/70 hover:border-brand-gold/40'
+                    }`}
                   >
                     <div>
                       <div className="text-[10px] text-amber-400/80 font-medium mb-0.5">{c.era}</div>
@@ -1037,8 +1343,21 @@ export default function DancersSection({ onSearchCouple }) {
                       <span className="text-brand-gold font-bold">{c.podiums} pjed.</span>
                     </div>
                   </div>
-                ))}
+                );
+                })}
               </div>
+
+              {selectedOtherHistory && (
+                <InlineAthleteResults
+                  athleteName={selectedOtherHistory}
+                  isSolo={false}
+                  accent="gold"
+                  competitions={competitions}
+                  onSelectCompetition={onSelectCompetition}
+                  onSearchCouple={onSearchCouple}
+                  onClose={() => setSelectedOtherHistory(null)}
+                />
+              )}
             </div>
 
             {/* ========================================================= */}

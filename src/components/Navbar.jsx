@@ -50,12 +50,12 @@ export default function Navbar({ onOpenAdmin, onOpenCompetitions, currentView, s
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#070D18]/90 backdrop-blur-md border-b border-brand-border/60 py-3 shadow-2xl'
-          : 'bg-gradient-to-b from-[#070D18]/90 via-[#070D18]/40 to-transparent py-5'
+          ? 'bg-[#070D18]/95 backdrop-blur-md border-b border-brand-border/60 py-1.5 sm:py-2 shadow-2xl navbar-scrolled'
+          : 'bg-gradient-to-b from-[#070D18]/95 via-[#070D18]/60 to-transparent py-2 sm:py-2.5 navbar-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 min-w-0">
           
           {/* Brand Logo */}
           <a
@@ -65,32 +65,32 @@ export default function Navbar({ onOpenAdmin, onOpenCompetitions, currentView, s
               setCurrentView('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-2.5 sm:gap-4 group min-w-0 flex-1 lg:flex-initial"
           >
-            <div className="w-11 h-11 rounded-xl bg-white/5 border border-brand-gold/40 p-1 flex items-center justify-center shadow-lg shadow-brand-gold/20 group-hover:scale-105 transition-transform duration-300">
+            <div className="w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-xl sm:rounded-2xl bg-white/5 border border-brand-gold/40 p-1 flex items-center justify-center shadow-xl shadow-brand-gold/20 group-hover:scale-105 transition-transform duration-300 shrink-0">
               <img
                 src="/images/logo/logo-zile.png"
                 alt="SDK Zīle Logo"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain filter drop-shadow"
               />
             </div>
-            <div className="flex flex-col">
-              <span className="font-serif font-extrabold text-xl tracking-wider text-white group-hover:text-brand-gold transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif font-extrabold text-base sm:text-xl tracking-wider text-white group-hover:text-brand-gold transition-colors truncate">
                 SDK ZĪLE
               </span>
-              <span className="text-[10px] tracking-widest text-brand-gold font-medium uppercase">
+              <span className="text-[9px] sm:text-[10px] tracking-wide sm:tracking-widest text-brand-gold font-medium uppercase leading-tight line-clamp-2 sm:line-clamp-none">
                 Siguldas novads un tās apkaimē &bull; Kopš 1995
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 bg-transparent">
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 onClick={() => handleNavClick(link)}
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-brand-gold hover:bg-white/5 rounded-lg transition-all"
+                className="px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-brand-gold bg-transparent hover:bg-white/10 rounded-lg transition-all duration-200 cursor-pointer"
               >
                 {link.label}
               </button>
@@ -113,7 +113,7 @@ export default function Navbar({ onOpenAdmin, onOpenCompetitions, currentView, s
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex sm:hidden items-center gap-1.5 shrink-0">
             <ThemeToggle />
             <button
               onClick={onOpenAdmin}
