@@ -156,17 +156,23 @@ export default function Hero({ onOpenCompetitions }) {
             </div>
 
             {/* Photo Caption & Pagination Controls cleanly BELOW the image */}
-            <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/60 text-slate-200 shadow-md min-w-0">
-                <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse shrink-0" />
-                <span className="font-semibold text-white truncate">{activeSlide.title}</span>
-                <span className="text-slate-400 text-[11px] hidden xl:inline truncate">• {activeSlide.subtitle}</span>
+            <div className="hero-caption-bar mt-3.5 p-3.5 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-gold animate-pulse shrink-0 mt-1.5" />
+                <div className="min-w-0 text-left">
+                  <div className="hero-caption-title text-sm sm:text-base font-bold text-white leading-snug">
+                    {activeSlide.title}
+                  </div>
+                  <div className="hero-caption-subtitle text-xs sm:text-sm text-slate-300 leading-relaxed mt-0.5">
+                    {activeSlide.subtitle}
+                  </div>
+                </div>
               </div>
 
-              <div className="inline-flex items-center justify-center gap-2 self-center sm:self-auto bg-slate-900/80 px-3 py-1.5 rounded-full border border-slate-700/60 shadow-md shrink-0">
+              <div className="hero-caption-controls inline-flex items-center justify-center gap-2 self-center sm:self-auto bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 shadow-sm shrink-0">
                 <button
                   onClick={() => setCurrentSlide((prev) => (prev - 1 + DIENAS_FOTO_SLIDES.length) % DIENAS_FOTO_SLIDES.length)}
-                  className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   title="Iepriekšējais foto"
                   aria-label="Iepriekšējais foto"
                 >
@@ -178,10 +184,10 @@ export default function Hero({ onOpenCompetitions }) {
                     <button
                       key={idx}
                       onClick={() => setCurrentSlide(idx)}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                         idx === currentSlide
                           ? 'w-5 bg-brand-gold'
-                          : 'w-1.5 bg-slate-500 hover:bg-slate-300'
+                          : 'w-2 bg-slate-500 hover:bg-slate-300'
                       }`}
                       title={`Foto ${idx + 1}`}
                       aria-label={`Foto ${idx + 1}`}
@@ -191,7 +197,7 @@ export default function Hero({ onOpenCompetitions }) {
 
                 <button
                   onClick={() => setCurrentSlide((prev) => (prev + 1) % DIENAS_FOTO_SLIDES.length)}
-                  className="p-1 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   title="Nākamais foto"
                   aria-label="Nākamais foto"
                 >
