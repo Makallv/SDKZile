@@ -227,21 +227,21 @@ html.theme-light,
 
 .hero-text-card h1 {
   color: #ffffff !important;
-  text-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.95),
-    0 4px 16px rgba(0, 0, 0, 0.9),
-    0 8px 32px rgba(0, 0, 0, 0.85) !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45) !important;
 }
 
 .hero-text-card p,
 .hero-text-card p strong,
 .hero-text-card p .text-white,
 .hero-text-card p span {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+  text-shadow: none !important;
+}
+
+.hero-text-card p strong {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-  text-shadow: 
-    0 1px 3px rgba(0, 0, 0, 0.95),
-    0 3px 12px rgba(0, 0, 0, 0.9) !important;
 }
 
 @media (max-width: 640px) {

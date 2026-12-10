@@ -1,5 +1,6 @@
 [req]
 distinguished_name = req_distinguished_name
+req_extensions = v3_req
 x509_extensions = v3_req
 prompt = no
 
@@ -9,6 +10,14 @@ O = SDK Zile
 C = LV
 
 [v3_req]
+basicConstraints = CA:FALSE
+keyUsage = critical, digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[v3_cert]
+authorityKeyIdentifier = keyid,issuer
+basicConstraints = CA:FALSE
 keyUsage = critical, digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
 subjectAltName = @alt_names
@@ -16,8 +25,13 @@ subjectAltName = @alt_names
 [alt_names]
 DNS.1 = localhost
 DNS.2 = *.localhost
-DNS.3 = sdkzile.local
-DNS.4 = sdkzile.test
+DNS.3 = sdk_zile.test
+DNS.4 = *.sdk_zile.test
+DNS.5 = sdkzile.test
+DNS.6 = sdkzile.local
 IP.1 = 127.0.0.1
-IP.2 = 10.90.0.50
-IP.3 = 0.0.0.0
+IP.2 = ::1
+IP.3 = 10.90.0.50
+IP.4 = 169.254.83.107
+IP.5 = 172.31.96.1
+IP.6 = 0.0.0.0

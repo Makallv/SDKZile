@@ -101,7 +101,7 @@ export default function CompetitionDetailPage({
           {/* Main Big Picture Showcase from that comp pictures */}
           {activeBigPicture && (
             <div id="big-picture-showcase" className="space-y-3">
-              <div className="relative rounded-3xl overflow-hidden border border-brand-gold/30 shadow-2xl bg-slate-950 flex items-center justify-center min-h-[380px] max-h-[640px] group">
+              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-brand-gold/30 shadow-2xl bg-slate-950 flex items-center justify-center min-h-[220px] sm:min-h-[380px] max-h-[540px] sm:max-h-[640px] p-2 sm:p-4 group">
                 {/* Blurred atmospheric backdrop filling the container */}
                 <img
                   src={activeBigPicture}
@@ -109,18 +109,18 @@ export default function CompetitionDetailPage({
                   aria-hidden="true"
                   className="absolute inset-0 w-full h-full object-cover object-top blur-2xl opacity-30 scale-110 pointer-events-none select-none transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070D18]/80 via-transparent to-[#070D18]/40 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070D18]/70 via-transparent to-[#070D18]/30 pointer-events-none" />
 
-                {/* Uncropped foreground big picture preserving full height, heads & awards */}
+                {/* Uncropped foreground big picture rendered cleanly without forced upscaling */}
                 <img
                   src={activeBigPicture}
                   alt={competition.title}
                   onClick={() => setActivePhoto(activeBigPicture)}
-                  className="relative z-10 max-h-[620px] w-auto max-w-full object-contain mx-auto shadow-2xl rounded-2xl cursor-pointer hover:scale-[1.01] transition-transform duration-300"
+                  className="relative z-10 max-h-[480px] sm:max-h-[600px] w-auto h-auto max-w-full object-contain mx-auto shadow-2xl rounded-xl sm:rounded-2xl cursor-pointer hover:scale-[1.01] transition-transform duration-300"
                   title="Klikšķiniet, lai atvērtu pilnā izmērā"
                 />
 
-                {/* Previous / Next Arrows on Big Picture (if multiple pictures from that comp) */}
+                {/* Previous / Next Arrows on desktop (moved to bar below on mobile so nothing overlaps the picture) */}
                 {galleryImages.length > 1 && (
                   <>
                     <button
@@ -129,7 +129,7 @@ export default function CompetitionDetailPage({
                         e.stopPropagation();
                         setSelectedPhotoIndex((prev) => (prev > 0 ? prev - 1 : galleryImages.length - 1));
                       }}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/60 hover:bg-brand-gold hover:text-brand-dark text-white backdrop-blur-md border border-white/10 transition-all opacity-85 hover:opacity-100 shadow-lg"
+                      className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/60 hover:bg-brand-gold hover:text-brand-dark text-white backdrop-blur-md border border-white/10 transition-all opacity-85 hover:opacity-100 shadow-lg"
                       title="Iepriekšējā fotogrāfija"
                     >
                       <ChevronLeft className="w-5 h-5" />
@@ -140,26 +140,49 @@ export default function CompetitionDetailPage({
                         e.stopPropagation();
                         setSelectedPhotoIndex((prev) => (prev < galleryImages.length - 1 ? prev + 1 : 0));
                       }}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/60 hover:bg-brand-gold hover:text-brand-dark text-white backdrop-blur-md border border-white/10 transition-all opacity-85 hover:opacity-100 shadow-lg"
+                      className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/60 hover:bg-brand-gold hover:text-brand-dark text-white backdrop-blur-md border border-white/10 transition-all opacity-85 hover:opacity-100 shadow-lg"
                       title="Nākamā fotogrāfija"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
                   </>
                 )}
+              </div>
 
-                {/* Photo counter badge */}
-                {galleryImages.length > 1 && (
-                  <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-xl bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-slate-200">
-                    <span>{selectedPhotoIndex + 1} / {galleryImages.length}</span>
-                  </div>
-                )}
+              {/* Clean photo toolbar below the picture (zero text/buttons covering photo on phone) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div className="flex items-center gap-2">
+                  {galleryImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPhotoIndex((prev) => (prev > 0 ? prev - 1 : galleryImages.length - 1))}
+                        className="sm:hidden p-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700"
+                        title="Iepriekšējā fotogrāfija"
+                        aria-label="Iepriekšējā fotogrāfija"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <div className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-semibold text-slate-300">
+                        {selectedPhotoIndex + 1} / {galleryImages.length}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPhotoIndex((prev) => (prev < galleryImages.length - 1 ? prev + 1 : 0))}
+                        className="sm:hidden p-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700"
+                        title="Nākamā fotogrāfija"
+                        aria-label="Nākamā fotogrāfija"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
 
-                {/* Quick action to open full resolution */}
                 <button
                   type="button"
                   onClick={() => setActivePhoto(activeBigPicture)}
-                  className="absolute bottom-4 right-4 z-20 px-3.5 py-2 rounded-xl bg-black/75 hover:bg-brand-gold hover:text-brand-dark text-white text-xs font-semibold flex items-center gap-2 backdrop-blur-md border border-white/10 transition-all opacity-85 hover:opacity-100 shadow-lg"
+                  className="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-brand-gold hover:text-brand-dark text-slate-200 text-xs font-semibold flex items-center gap-2 border border-slate-700 transition-all shadow-sm"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Skatīt pilnā izmērā</span>

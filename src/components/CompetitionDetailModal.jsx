@@ -17,34 +17,40 @@ export default function CompetitionDetailModal({ competition, onClose }) {
           <X className="w-5 h-5" />
         </button>
 
-        {/* Hero image in modal */}
-        <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-900">
+        {/* Hero image in modal: uncropped & sharp, with text placed cleanly below */}
+        <div className="relative min-h-[200px] sm:min-h-[280px] max-h-[420px] w-full overflow-hidden bg-slate-950 flex items-center justify-center p-3">
+          <img
+            src={competition.coverImage || "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1200&q=80"}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-top blur-2xl opacity-30 scale-110 pointer-events-none select-none"
+          />
           <img
             src={competition.coverImage || "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1200&q=80"}
             alt={competition.title}
-            className="w-full h-full object-cover object-top"
+            className="relative z-10 w-auto h-auto max-h-[380px] max-w-full object-contain mx-auto rounded-xl shadow-2xl"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/40 to-black/20" />
-          
-          <div className="absolute bottom-6 left-6 right-6">
-            <div className="inline-block px-3 py-1 text-xs font-bold uppercase rounded-md bg-brand-gold text-brand-dark mb-2">
-              {competition.category || 'Reitings'}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white">
-              {cleanText(competition.title)}
-            </h2>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 mt-2">
+        </div>
+
+        {/* Title & Metadata cleanly below the banner image */}
+        <div className="px-6 sm:px-8 pt-6 pb-2 border-b border-slate-800/80">
+          <div className="inline-block px-3 py-1 text-xs font-bold uppercase rounded-md bg-brand-gold text-brand-dark mb-2">
+            {competition.category || 'Reitings'}
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white leading-tight">
+            {cleanText(competition.title)}
+          </h2>
+          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 mt-2.5 pb-4">
+            <span className="flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-brand-gold" />
+              {competition.date}
+            </span>
+            {competition.location && (
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-brand-gold" />
-                {competition.date}
+                <MapPin className="w-4 h-4 text-slate-400" />
+                {competition.location}
               </span>
-              {competition.location && (
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-slate-400" />
-                  {competition.location}
-                </span>
-              )}
-            </div>
+            )}
           </div>
         </div>
 
