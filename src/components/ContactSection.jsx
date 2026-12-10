@@ -8,7 +8,7 @@ export default function ContactSection() {
     phone: '',
     email: '',
     dancerAge: '',
-    location: 'Mālpils',
+    location: 'Sigulda',
     program: 'Bērnu iesācēju grupa',
     message: ''
   });
@@ -98,7 +98,7 @@ export default function ContactSection() {
                   <div>
                     <div className="text-xs text-slate-400">Nodarbību vietas</div>
                     <div className="text-sm font-semibold text-white mt-0.5">
-                      Mālpils &bull; Sigulda
+                      Siguldas novads un tās apkaimē
                     </div>
                     <div className="text-xs text-slate-400 mt-0.5">
                       (Allaži, More, Līgatne, Murjāņi)
@@ -233,8 +233,8 @@ export default function ContactSection() {
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-gold transition-colors"
                       >
-                        <option value="Mālpils">Mālpils</option>
                         <option value="Sigulda">Sigulda</option>
+                        <option value="Mālpils">Mālpils</option>
                         <option value="Cita">Cita / Nav nozīmes</option>
                       </select>
                     </div>

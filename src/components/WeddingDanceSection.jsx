@@ -80,7 +80,7 @@ export default function WeddingDanceSection() {
               <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
                 <Check className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-white text-xs sm:text-sm">Mālpilī & Siguldā</div>
+                  <div className="font-semibold text-white text-xs sm:text-sm">Siguldas novads un tās apkaimē</div>
                   <div className="text-[11px] text-slate-400 mt-0.5">Privātās nodarbības deju zālē</div>
                 </div>
               </div>

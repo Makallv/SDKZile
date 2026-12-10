@@ -79,7 +79,7 @@ export default function Navbar({ onOpenAdmin, onOpenCompetitions, currentView, s
                 SDK ZĪLE
               </span>
               <span className="text-[10px] tracking-widest text-brand-gold font-medium uppercase">
-                Mālpils &bull; Sigulda &bull; Kopš 1995
+                Siguldas novads un tās apkaimē &bull; Kopš 1995
               </span>
             </div>
           </a>

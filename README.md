@@ -1,6 +1,6 @@
 # SDK ZĪLE – Sporta Deju Kluba Mājaslapa & Vadības Sistēma
 
-Modernizēta, responsīva un augstas veiktspējas tīmekļa platforma sporta deju klubam **SDK "Zīle"** (Mālpils & Sigulda, dibināts 1995. gadā). Projekts apvieno modernu **React 18** priekšgalu ar jaudīgu **Laravel 12/13** aizmugursistēmu, relāciju datubāzi un vienotu vietējo **HTTPS** izstrādes starpniekserveri (reverse proxy).
+Modernizēta, responsīva un augstas veiktspējas tīmekļa platforma sporta deju klubam **SDK "Zīle"** (Siguldas novads un tās apkaimē, dibināts 1995. gadā). Projekts apvieno modernu **React 18** priekšgalu ar jaudīgu **Laravel 12/13** aizmugursistēmu, relāciju datubāzi un vienotu vietējo **HTTPS** izstrādes starpniekserveri (reverse proxy).
 
 ---
 

@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SDK Zīle | Sporta Deju Klubs Mālpilī un Siguldā</title>
-    <meta name="description" content="Sporta deju klubs Zīle – nodarbības bērniem, jauniešiem un pieaugušajiem Mālpilī un Siguldā kopš 1995. gada. Standartdejas, Latīņamerikas dejas, kāzu dejas un sacensības." />
+    <title>SDK Zīle | Sporta Deju Klubs Siguldas novadā un tās apkaimē</title>
+    <meta name="description" content="Sporta deju klubs Zīle – nodarbības bērniem, jauniešiem un pieaugušajiem Siguldas novadā un tās apkaimē kopš 1995. gada. Standartdejas, Latīņamerikas dejas, kāzu dejas un sacensības." />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -122,7 +122,7 @@ export default function DancersSection({ onSearchCouple }) {
       highlights: [
         "11 pirmās vietas un zelta diplomi",
         "17 godalgas bērnu sacensībās",
-        "Uzvaras Mālpils, Siguldas un Rīgas posmos"
+        "Uzvaras Siguldas, Mālpils un Rīgas posmos"
       ],
       photo: "/images/gallery/dance-shoes.jpg"
     },
@@ -521,7 +521,7 @@ export default function DancersSection({ onSearchCouple }) {
       summary: "22 sacensības, 8 pirmās vietas un 14 pjedestāli īsā, bet ļoti spilgtā sacensību posmā.",
       highlights: [
         "8 uzvaras un 14 pjedestāli",
-        "Mālpils un Siguldas čempionātu laureāti",
+        "Siguldas un Mālpils čempionātu laureāti",
         "Zelta diplomi bērnu programmā"
       ],
       photo: "/images/gallery/dance-kids.jpg"
@@ -666,7 +666,7 @@ export default function DancersSection({ onSearchCouple }) {
                   </span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-                  Kluba sportisti ar aktīviem sacensību rezultātiem līdz pat 2026. gada sezonai Mālpilī un Siguldā.
+                  Kluba sportisti ar aktīviem sacensību rezultātiem līdz pat 2026. gada sezonai Siguldas novadā un tās apkaimē.
                 </p>
               </div>
 

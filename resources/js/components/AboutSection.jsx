@@ -48,8 +48,7 @@ export default function AboutSection() {
             <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
               <p>
                 Sporta deju klubs <strong className="text-white">“ZĪLE”</strong> savu darbību sāka 1995. gadā Mālpilī. 
-                Gadu gaitā klubs ir izaudzis par stabilu un atzītu deju saimi, pulcējot audzēkņus gan Mālpilī, 
-                gan Siguldā, kā arī tuvējos novados — Allažos, Morē, Līgatnē un Murjāņos.
+                Gadu gaitā klubs ir izaudzis par stabilu un atzītu deju saimi, pulcējot audzēkņus Siguldas novadā un tās apkaimē — Allažos, Morē, Līgatnē un Murjāņos.
               </p>
               <p>
                 Ilgas un neatlaidīgas stundas deju zālē mēs pavadām ne tikai slīpējot Standarta un Latīņamerikas 
@@ -91,7 +90,7 @@ export default function AboutSection() {
               <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-black/70 backdrop-blur-md border border-white/10">
                 <div className="flex items-center gap-2 text-brand-gold text-xs font-bold uppercase mb-1">
                   <MapPin className="w-3.5 h-3.5" />
-                  <span>Sigulda & Mālpils</span>
+                  <span>Siguldas novads un tās apkaimē</span>
                 </div>
                 <div className="text-sm font-semibold text-white">
                   Aktīvā deju sezona: Septembris &ndash; Jūnijs

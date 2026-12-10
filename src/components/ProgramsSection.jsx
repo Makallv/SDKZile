@@ -5,11 +5,11 @@ export default function ProgramsSection() {
   const programs = [
     {
       title: "Sporta Deju Grupas & Izlase",
-      age: "No 4 gadiem līdz jauniešiem (Iesācēji līdz A klasei)",
-      description: "Visaptveroša sporta deju apmācība visos prasmju līmeņos Mālpilī un Siguldā. No pirmajiem soļiem, pareizas stājas un ritmikas bērnībā līdz dalībai LSDF reitingos un valsts mēroga sacensībās.",
+      age: "No 4 gadiem līdz jauniešiem (Iesācēji līdz S klasei)",
+      description: "Visaptveroša sporta deju apmācība visos prasmju līmeņos Siguldas novadā un tās apkaimē. No pirmajiem soļiem, pareizas stājas un ritmikas bērnībā līdz dalībai LSDF reitingos un valsts mēroga sacensībās.",
       features: [
         "Bērnu sagatavošanas grupas (ritmika, stāja, pamatkustības)",
-        "Sporta deju izlase (E, D, C, B un A meistarības klases)",
+        "Sporta deju izlase (E, D, C, B, A un S meistarības klases)",
         "Standartdejas (Valsis, Tango, Vīnes valsis, Fokstrots, Kviksteps)",
         "Latīņamerikas dejas (Samba, Ča-Ča-Ča, Rumba, Pasodoble, Džaivs)",
         "Dalība LSDF reitingos, Latvijas Kausā un čempionātos",
@@ -33,7 +33,7 @@ export default function ProgramsSection() {
     {
       title: "Vasaras Treniņnometnes",
       age: "Jūlijs & Augusts (visām grupām)",
-      description: "Neaizmirstamas vasaras nometnes Mālpilī, Siguldā un pie jūras. Intensīvi treniņi, vieslektori, meistarklases un saliedējoša atpūta.",
+      description: "Neaizmirstamas vasaras nometnes Siguldas novadā un tās apkaimē, kā arī pie jūras. Intensīvi treniņi, vieslektori, meistarklases un saliedējoša atpūta.",
       features: [
         "Intensīva sagatavošanās jaunajai rudens sezonai",
         "Viespasniedzēji no Latvijas un ārzemēm",
@@ -117,11 +117,11 @@ export default function ProgramsSection() {
           ))}
         </div>
 
-        {/* Training Bases Strip */}
+        {/* Training Locations Strip */}
         <div className="rounded-3xl bg-gradient-to-r from-amber-500/10 via-brand-gold/5 to-transparent border border-brand-gold/20 p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h4 className="font-serif font-bold text-xl text-white mb-1">
-              Nodarbības norisinās divās bāzēs: Mālpilī un Siguldā
+              Nodarbības norisinās Siguldas novadā un tās apkaimē
             </h4>
             <p className="text-xs sm:text-sm text-slate-400">
               Ērtas un aprīkotas deju zāles ar profesionālu parketa segumu un spoguļsienām.

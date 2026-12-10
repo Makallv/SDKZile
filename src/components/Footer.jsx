@@ -34,7 +34,7 @@ export default function Footer({ onOpenAdmin }) {
 
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
               Deja ir kā māksla, kuras galvenie izteiksmes līdzekļi ir ķermeņa plastika, harmoniskas kustības, 
-              kā arī temps un dinamika. Mālpils un Siguldas deju saime.
+              kā arī temps un dinamika. Deju saime Siguldas novadā un tās apkaimē.
             </p>
 
             <div className="pt-2 text-[11px] text-slate-500">

@@ -126,7 +126,7 @@ export default function Hero({ onOpenCompetitions }) {
             style={{ fontStyle: 'italic' }}
           >
             Laipni lūgti sporta deju klubā <strong className="text-white !text-white font-bold underline decoration-[#00FF00]/80 underline-offset-4">“Zīle”</strong>! Aicinām bērnus, 
-            jauniešus un pieaugušos apgūt sporta deju soli Mālpilī un Siguldā — no pirmajiem soļiem 
+            jauniešus un pieaugušos apgūt sporta deju soli Siguldas novadā un tās apkaimē — no pirmajiem soļiem 
             līdz augstākās klases čempionātu godalgām.
           </p>
 
@@ -228,8 +228,8 @@ export default function Hero({ onOpenCompetitions }) {
               <MapPin className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <div className="text-lg sm:text-xl font-extrabold text-white">2 Bāzes</div>
-              <div className="text-xs text-slate-300 font-medium">Mālpils & Sigulda</div>
+              <div className="text-lg sm:text-xl font-extrabold text-white leading-tight">Siguldas novads</div>
+              <div className="text-xs text-slate-300 font-medium">un tās apkaimē</div>
             </div>
           </div>
 
@@ -239,7 +239,7 @@ export default function Hero({ onOpenCompetitions }) {
             </div>
             <div className="text-left">
               <div className="text-lg sm:text-xl font-extrabold text-white">No 4 g.v.</div>
-              <div className="text-xs text-slate-300 font-medium">Līdz A klasei</div>
+              <div className="text-xs text-slate-300 font-medium">Līdz S klasei</div>
             </div>
           </div>
 
