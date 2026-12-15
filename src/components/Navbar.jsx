@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Trophy, Sun, Moon, Monitor, ShieldCheck, Sparkles, MapPin } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import SocialLinks from './SocialLinks';
 
 export default function Navbar({ onOpenAdmin, onOpenCompetitions, currentView, setCurrentView }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -98,7 +99,8 @@ export default function Navbar({ onOpenAdmin, onOpenCompetitions, currentView, s
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+            <SocialLinks variant="icon" className="hidden xl:flex" />
             <ThemeToggle />
             {/* Admin Portal Button */}
             <button
@@ -149,6 +151,13 @@ export default function Navbar({ onOpenAdmin, onOpenCompetitions, currentView, s
             ))}
 
             <div className="pt-4 border-t border-slate-800 flex flex-col gap-3">
+              <div className="space-y-2">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-1">
+                  Sociālie tīkli
+                </div>
+                <SocialLinks variant="pill" />
+              </div>
+
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);

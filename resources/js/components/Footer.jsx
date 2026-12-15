@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Heart, ArrowUp } from 'lucide-react';
+import SocialLinks from './SocialLinks';
 
 export default function Footer({ onOpenAdmin }) {
   const scrollToTop = () => {
@@ -36,6 +37,13 @@ export default function Footer({ onOpenAdmin }) {
               Deja ir kā māksla, kuras galvenie izteiksmes līdzekļi ir ķermeņa plastika, harmoniskas kustības, 
               kā arī temps un dinamika. Deju saime Siguldas novadā un tās apkaimē.
             </p>
+
+            <div className="pt-1 space-y-2">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Seko mums sociālajos tīklos
+              </div>
+              <SocialLinks variant="pill" />
+            </div>
 
             <div className="pt-2 text-[11px] text-slate-500">
               Latvijas Sporta Deju Federācijas (LSDF) biedrs
